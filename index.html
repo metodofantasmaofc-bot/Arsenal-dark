@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Script + Biblioteca Dark — O Arsenal Completo do Criador Invisível</title>
+<meta name="description" content="Scripts prontos, ganchos de impacto e a maior biblioteca de persuasão do Brasil. Para criadores dark que querem vender enquanto dormem.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #000000;
+  --deep: #0a0a0a;
+  --dark: #111111;
+  --card: #161616;
+  --border: #252525;
+  --muted: #3a3a3a;
+  --silver: #8a8a8a;
+  --light: #c8c8c8;
+  --white: #f0f0f0;
+  --pure: #ffffff;
+  --accent: #e8e8e8;
+  --gold: #c9a84c;
+  --gold2: #f0d080;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--pure);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+}
+@media (max-width: 768px) { .cursor, .cursor-ring { display: none; } body { cursor: auto; } }
+
+/* LOADER */
+#loader {
+  position: fixed; inset: 0;
+  background: #000;
+  z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+.loader-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 12vw, 96px);
+  letter-spacing: 0.15em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+  animation: loader-reveal 0.8s 0.3s forwards;
+}
+@keyframes loader-reveal {
+  to { -webkit-text-stroke-color: rgba(255,255,255,0.9); color: transparent; }
+}
+.loader-bar {
+  width: 200px; height: 1px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.loader-bar::after {
+  content: '';
+  position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  animation: loader-sweep 1.2s 0.2s ease forwards;
+}
+@keyframes loader-sweep { to { left: 100%; } }
+.loader-text {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  text-transform: uppercase;
+  animation: fade-in 0.5s 0.5s both;
+}
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 20px 60px;
+}
+
+/* 3D GRID FLOOR */
+.grid-floor {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  perspective: 600px;
+  pointer-events: none;
+}
+.grid-inner {
+  width: 200%; height: 200%;
+  position: absolute;
+  bottom: 0; left: -50%;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: rotateX(70deg);
+  transform-origin: center bottom;
+  animation: grid-scroll 8s linear infinite;
+}
+@keyframes grid-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 60px; }
+}
+
+/* PARTICLES */
+.particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  animation: float-particle linear infinite;
+}
+
+/* GLOW ORB */
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fade-in 0.8s 1.5s both;
+  text-align: center;
+  position: relative; z-index: 2;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 14vw, 160px);
+  line-height: 0.88;
+  text-align: center;
+  letter-spacing: 0.04em;
+  position: relative; z-index: 2;
+  opacity: 0;
+  animation: hero-up 1s 1.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes hero-up {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-title .outline {
+  -webkit-text-stroke: 2px rgba(255,255,255,0.25);
+  color: transparent;
+}
+.hero-title .solid { color: var(--pure); }
+.hero-title .gold-text { color: var(--gold); }
+
+.hero-subtitle {
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: var(--silver);
+  text-align: center;
+  max-width: 640px;
+  line-height: 1.6;
+  margin-top: 28px;
+  font-weight: 300;
+  opacity: 0;
+  animation: fade-in 0.8s 2s both;
+  position: relative; z-index: 2;
+}
+.hero-subtitle strong { color: var(--light); font-weight: 500; }
+
+.hero-cta-group {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 48px;
+  opacity: 0;
+  animation: fade-in 0.8s 2.3s both;
+  position: relative; z-index: 2;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--pure);
+  color: var(--black);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 18px 40px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+.btn-primary:hover::before { transform: translateX(100%); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(255,255,255,0.15); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  color: var(--light);
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 17px 32px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-ghost:hover { border-color: var(--silver); color: var(--pure); transform: translateY(-3px); }
+
+.hero-scroll {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0;
+  animation: fade-in 1s 3s both;
+  z-index: 2;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, transparent, var(--silver));
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+.scroll-label { font-size: 9px; letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase; }
+
+/* FLOATING STAT BADGES */
+.hero-badges {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 32px;
+  opacity: 0;
+  animation: fade-in 0.8s 2.5s both;
+  position: relative; z-index: 2;
+}
+.badge {
+  border: 1px solid var(--border);
+  padding: 8px 18px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--silver);
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(10px);
+}
+.badge span { color: var(--white); font-weight: 600; }
+
+/* SECTION BASE */
+section { padding: 100px 20px; position: relative; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--muted);
+}
+h2.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 7vw, 80px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+.accent-text { color: var(--gold); }
+
+/* DIVIDER */
+.divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0 auto;
+}
+
+/* PAIN SECTION */
+.pain-section {
+  background: var(--deep);
+  text-align: center;
+  padding: 80px 20px;
+}
+.pain-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px, 6vw, 64px);
+  line-height: 1;
+  max-width: 800px;
+  margin: 0 auto 48px;
+}
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+}
+.pain-item {
+  background: var(--dark);
+  padding: 32px 24px;
+  text-align: left;
+  transition: background 0.3s;
+}
+.pain-item:hover { background: var(--card); }
+.pain-icon { font-size: 22px; margin-bottom: 14px; }
+.pain-item h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+.pain-item p { font-size: 13px; color: var(--silver); line-height: 1.6; }
+
+/* PRODUCTS SECTION */
+.products-section { background: var(--black); }
+
+.products-intro {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  margin-bottom: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s;
+}
+.product-card:hover { border-color: var(--silver); }
+.product-card:nth-child(even) { direction: rtl; }
+.product-card:nth-child(even) > * { direction: ltr; }
+
+.product-visual {
+  background: var(--dark);
+  min-height: 380px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 3D CUBE ANIMATION */
+.cube-scene {
+  width: 140px; height: 140px;
+  perspective: 600px;
+}
+.cube {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotate-cube 8s linear infinite;
+}
+@keyframes rotate-cube {
+  from { transform: rotateX(20deg) rotateY(0deg); }
+  to { transform: rotateX(20deg) rotateY(360deg); }
+}
+.face {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+}
+.face.front  { transform: translateZ(70px); }
+.face.back   { transform: rotateY(180deg) translateZ(70px); }
+.face.left   { transform: rotateY(-90deg) translateZ(70px); }
+.face.right  { transform: rotateY(90deg) translateZ(70px); }
+.face.top    { transform: rotateX(90deg) translateZ(70px); }
+.face.bottom { transform: rotateX(-90deg) translateZ(70px); }
+
+.product-visual-bg {
+  position: absolute; inset: 0;
+  opacity: 0.04;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 200px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.product-content {
+  padding: 48px 40px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--card);
+}
+.product-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  line-height: 1;
+  -webkit-text-stroke: 1px var(--border);
+  color: transparent;
+  margin-bottom: 8px;
+}
+.product-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 9px; letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.product-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+.product-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+.product-desc {
+  font-size: 14px; color: var(--silver); line-height: 1.7;
+  margin-bottom: 28px;
+}
+.product-list {
+  list-style: none;
+  margin-bottom: 32px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.product-list li {
+  display: flex; gap: 10px;
+  font-size: 13px; color: var(--light); align-items: flex-start;
+}
+.product-list li::before {
+  content: '→';
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* BUNDLE SECTION */
+.bundle-section {
+  background: var(--deep);
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+.bundle-card {
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 60px 40px;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  background: var(--dark);
+  overflow: hidden;
+}
+.bundle-card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 10%; right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), var(--gold), transparent);
+}
+.bundle-glow {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.bundle-tag {
+  display: inline-flex; gap: 8px; align-items: center;
+  font-size: 9px; letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 6px 16px;
+  margin-bottom: 28px;
+}
+.bundle-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 7vw, 80px);
+  line-height: 0.9;
+  margin-bottom: 8px;
+}
+.bundle-subtitle {
+  font-size: 15px; color: var(--silver);
+  margin-bottom: 40px;
+  max-width: 500px; margin-left: auto; margin-right: auto;
+}
+.price-group { margin-bottom: 40px; }
+.price-old {
+  font-size: 18px; color: var(--muted);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+.price-new {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 10vw, 96px);
+  line-height: 1;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+}
+.price-note { font-size: 12px; color: var(--silver); margin-top: 4px; letter-spacing: 0.1em; }
+
+.guarantee-bar {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 11px; color: var(--silver);
+  margin-top: 20px;
+  letter-spacing: 0.1em;
+}
+.guarantee-bar::before, .guarantee-bar::after {
+  content: '';
+  flex: 1; max-width: 80px;
+  height: 1px; background: var(--border);
+}
+
+/* PROOF SECTION */
+.proof-section { background: var(--black); }
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.stat-box {
+  background: var(--dark);
+  padding: 40px 28px;
+  text-align: center;
+  transition: background 0.3s;
+}
+.stat-box:hover { background: var(--card); }
+.stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 60px; line-height: 1;
+  color: var(--pure);
+  display: block;
+}
+.stat-label { font-size: 11px; color: var(--silver); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 6px; }
+
+/* AUDIENCE SECTION */
+.audience-section { background: var(--deep); }
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 48px;
+}
+.audience-item {
+  background: var(--dark);
+  padding: 28px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.audience-item:hover { background: var(--card); }
+.audience-item::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0%; height: 2px;
+  background: var(--gold);
+  transition: width 0.4s;
+}
+.audience-item:hover::before { width: 100%; }
+.audience-item h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  margin-bottom: 8px; color: var(--white);
+}
+.audience-item p { font-size: 12px; color: var(--silver); line-height: 1.6; }
+
+/* FAQ / OBJECTIONS */
+.faq-section { background: var(--black); }
+.faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 1px; }
+.faq-item {
+  border: 1px solid var(--border);
+  background: var(--dark);
+  overflow: hidden;
+}
+.faq-question {
+  padding: 22px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--white);
+  transition: background 0.2s;
+}
+.faq-question:hover { background: var(--card); }
+.faq-icon {
+  width: 24px; height: 24px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--silver);
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  font-size: 14px; color: var(--silver); line-height: 1.7;
+  padding: 0 24px;
+}
+.faq-item.open .faq-answer { max-height: 200px; padding: 0 24px 22px; }
+
+/* FINAL CTA */
+.final-cta {
+  background: var(--deep);
+  text-align: center;
+  padding: 120px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.final-cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 9vw, 100px);
+  line-height: 0.9;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  position: relative; z-index: 1;
+}
+.final-cta-sub {
+  font-size: 16px; color: var(--silver);
+  max-width: 520px; margin: 0 auto 48px;
+  line-height: 1.7;
+  position: relative; z-index: 1;
+}
+
+/* STICKY CTA BAR */
+.sticky-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(0,0,0,0.95);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  z-index: 100;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.sticky-bar.visible { transform: none; }
+.sticky-bar-text { font-size: 13px; color: var(--silver); flex: 1; }
+.sticky-bar-text strong { color: var(--white); display: block; font-family: 'Syne', sans-serif; font-weight: 700; }
+.sticky-bar .btn-primary { padding: 12px 28px; font-size: 12px; white-space: nowrap; clip-path: none; }
+.sticky-bar .btn-ghost { padding: 11px 20px; font-size: 11px; white-space: nowrap; clip-path: none; }
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  padding: 40px 20px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.15);
+  margin-bottom: 12px;
+}
+footer p { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+
+/* REVEAL ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  section { padding: 60px 16px; }
+  .product-card { grid-template-columns: 1fr; }
+  .product-card:nth-child(even) { direction: ltr; }
+  .product-visual { min-height: 220px; }
+  .product-content { padding: 32px 24px; }
+  .bundle-card { padding: 40px 20px; }
+  .sticky-bar-text { display: none; }
+  .sticky-bar { justify-content: center; gap: 10px; }
+}
+@media (max-width: 480px) {
+  .hero-cta-group { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+}
+
+/* WHATSAPP FLOAT */
+.wa-float {
+  position: fixed;
+  bottom: 90px; right: 20px;
+  width: 56px; height: 56px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9997;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: wa-bounce 3s ease-in-out infinite;
+  pointer-events: all;
+  cursor: pointer;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+@keyframes wa-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.wa-float svg { width: 28px; height: 28px; fill: white; pointer-events: none; }
+
+@media (max-width: 768px) {
+  .wa-float { bottom: 85px; right: 16px; width: 52px; height: 52px; }
+}
+
+/* NOISE OVERLAY */
+.noise {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 100px;
+}
+
+/* VALUE ANCHOR */
+.value-anchor {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; flex-wrap: wrap;
+  border: 1px solid var(--border);
+  background: var(--dark);
+  padding: 20px 24px;
+  margin-top: 32px; margin-bottom: -2px;
+}
+.va-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.va-total { background: rgba(201,168,76,0.06); padding: 8px 16px; border: 1px solid rgba(201,168,76,0.2); }
+.va-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.va-price { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--silver); }
+.va-price.strike { text-decoration: line-through; color: var(--muted); }
+.va-price.gold { color: var(--gold); font-size: 26px; }
+.va-plus, .va-equals { font-size: 18px; color: var(--muted); font-weight: 300; }
+.va-equals { font-size: 22px; color: var(--gold); }
+@media (max-width: 600px) { .value-anchor { gap: 8px; } .va-price { font-size: 16px; } }
+
+/* BUMP NOTE */
+.bump-note {
+  font-size: 11px; color: var(--silver);
+  background: rgba(255,255,255,0.02);
+  border: 1px dashed var(--border);
+  padding: 8px 12px;
+  line-height: 1.5;
+  border-radius: 2px;
+}
+
+/* ACCESS NOTE */
+.pricing-access-note {
+  font-size: 10px; letter-spacing: 0.1em;
+  color: var(--muted); text-transform: uppercase;
+  border: 1px solid var(--border);
+  padding: 5px 10px; text-align: center;
+  margin-top: -8px;
+}
+
+/* PAYMENT METHODS */
+.payment-methods {
+  display: flex; justify-content: center; gap: 16px;
+  margin-top: 10px;
+  font-size: 11px; color: var(--muted);
+}
+
+/* PRICING GRID */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  gap: 2px;
+  margin-top: 48px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+}
+.pricing-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  padding: 32px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  transition: border-color 0.3s;
+  position: relative;
+}
+.pricing-card:hover { border-color: var(--silver); }
+.featured-card {
+  background: var(--card);
+  border-color: rgba(201,168,76,0.35);
+  padding: 40px 28px;
+  margin-top: -12px;
+  box-shadow: 0 0 60px rgba(201,168,76,0.05);
+}
+.featured-card:hover { border-color: var(--gold); }
+.featured-ribbon {
+  position: absolute; top: -1px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'Syne', sans-serif;
+  font-size: 9px; font-weight: 800;
+  letter-spacing: 0.2em;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.pricing-card-header { display: flex; flex-direction: column; gap: 6px; }
+.pricing-tag {
+  font-size: 9px; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--silver);
+  border: 1px solid var(--border);
+  padding: 3px 10px; display: inline-block;
+  width: fit-content;
+}
+.pricing-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 0.04em;
+  color: var(--pure); line-height: 1;
+}
+.pricing-desc { font-size: 12px; color: var(--silver); }
+.pricing-price {
+  display: flex; align-items: baseline; gap: 2px;
+  line-height: 1;
+}
+.pricing-currency { font-size: 18px; color: var(--silver); font-weight: 500; }
+.pricing-amount {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 60px; color: var(--pure); letter-spacing: -0.02em;
+}
+.pricing-cents { font-size: 20px; color: var(--silver); font-weight: 500; }
+.pricing-compare {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 4px 12px; font-size: 12px;
+  border: 1px solid var(--border); padding: 12px 14px;
+  background: rgba(0,0,0,0.3);
+}
+.old-price { color: var(--muted); text-decoration: line-through; text-align: right; }
+.subtotal-label { color: var(--silver); font-weight: 600; }
+.subtotal-val { color: var(--silver); text-align: right; font-weight: 600; }
+.economy-badge {
+  font-size: 10px; letter-spacing: 0.2em;
+  color: var(--gold); text-transform: uppercase;
+  margin-top: -8px;
+}
+.pricing-list {
+  list-style: none; display: flex; flex-direction: column; gap: 8px;
+  font-size: 13px; color: var(--light);
+}
+.pricing-list li.no { color: var(--muted); }
+.pricing-insight {
+  margin-top: 32px;
+  border: 1px solid var(--border);
+  padding: 24px 28px;
+  display: flex; gap: 20px; align-items: flex-start;
+  background: var(--dark);
+  max-width: 700px; margin-left: auto; margin-right: auto;
+}
+.insight-icon { font-size: 24px; flex-shrink: 0; line-height: 1; }
+.pricing-insight strong { font-family: 'Syne', sans-serif; font-size: 14px; color: var(--white); display: block; margin-bottom: 6px; }
+.pricing-insight p { font-size: 13px; color: var(--silver); line-height: 1.6; }
+
+.content-tabs {
+  display: flex; gap: 2px; margin-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.content-tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--silver);
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s, border-color 0.3s;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--white); }
+.tab-btn.active { color: var(--pure); border-bottom-color: var(--pure); }
+.tab-content { display: none; border: 1px solid var(--border); border-top: none; padding: 40px 32px; background: var(--dark); }
+.tab-content.active { display: block; }
+
+.content-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 768px) { .content-preview-grid { grid-template-columns: 1fr; } }
+
+.preview-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 24px; flex-wrap: wrap;
+}
+.preview-badge {
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 4px 12px;
+  color: var(--light);
+  background: rgba(255,255,255,0.04);
+}
+.preview-items { display: flex; flex-direction: column; gap: 6px; }
+.preview-category {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--silver);
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--border);
+}
+.preview-item {
+  font-size: 13px; color: var(--light);
+  line-height: 1.6;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.02);
+  border-left: 2px solid var(--border);
+  transition: border-color 0.2s, background 0.2s;
+}
+.preview-item:hover { border-left-color: var(--silver); background: rgba(255,255,255,0.04); }
+.preview-item.preview-locked {
+  color: var(--muted);
+  font-style: italic;
+  border-left-color: transparent;
+  background: transparent;
+}
+
+/* PHONE MOCKUP */
+.preview-mockup {
+  display: flex; align-items: center; justify-content: center;
+  position: relative; padding: 20px;
+}
+.mockup-glow {
+  position: absolute; width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+  border-radius: 50%; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.mockup-phone {
+  width: 200px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px 16px;
+  position: relative; z-index: 1;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+}
+.mockup-screen { display: flex; flex-direction: column; gap: 8px; }
+.mockup-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px; letter-spacing: 0.1em;
+  color: var(--white); margin-bottom: 4px;
+}
+.mockup-line {
+  height: 6px; background: var(--border); border-radius: 3px;
+  animation: shimmer 2s ease-in-out infinite;
+}
+.mockup-line.w90 { width: 90%; }
+.mockup-line.w80 { width: 80%; }
+.mockup-line.w70 { width: 70%; }
+.mockup-line.w65 { width: 65%; }
+.mockup-line.w60 { width: 60%; }
+.mockup-line.w50 { width: 50%; }
+.mockup-line.w85 { width: 85%; }
+.mockup-line.w75 { width: 75%; }
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+.mockup-divider { height: 1px; background: var(--border); margin: 4px 0; }
+.mockup-section {
+  font-size: 8px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--muted);
+}
+.mockup-cta {
+  margin-top: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--border);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px;
+  text-align: center;
+}
+.mockup-nicho-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6px; margin: 8px 0;
+}
+.mockup-nicho {
+  background: var(--border);
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 9px; color: var(--silver);
+  line-height: 1.5;
+  border-radius: 4px;
+}
+.mockup-nicho span { display: block; font-size: 7px; letter-spacing: 0.1em; }
+
+/* BIBLIOTECA GRID */
+.biblioteca-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.book-card {
+  background: var(--dark);
+  padding: 24px 20px;
+  display: flex; gap: 16px; align-items: flex-start;
+  transition: background 0.3s;
+}
+.book-card:hover { background: var(--card); }
+.book-card.featured { border-bottom: 1px solid rgba(201,168,76,0.1); }
+.book-icon { font-size: 24px; flex-shrink: 0; line-height: 1; }
+.book-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--white); margin-bottom: 4px; line-height: 1.3;
+}
+.book-author { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.book-desc { font-size: 12px; color: var(--silver); line-height: 1.6; }
+
+/* STARS / TESTIMONIAL remnants cleanup */
+.stars { color: var(--gold); font-size: 12px; margin-bottom: 16px; letter-spacing: 2px; }
+
+</style>
+</head>
+<body>
+
+<!-- NOISE -->
+<div class="noise"></div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">BLACK SCRIPT</div>
+  <div class="loader-bar"></div>
+  <div class="loader-text">Carregando arsenal...</div>
+</div>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text">
+    <strong>Pacote Completo — Black Script + Biblioteca Dark</strong>
+    R$37 · Acesso imediato · Garantia 7 dias
+  </div>
+  <a href="https://wa.me/message/RS3TG7I5U6FIK1" target="_blank" class="btn-ghost">Dúvidas</a>
+  <a href="https://pay.kiwify.com.br/KCtzKtb" target="_blank" class="btn-primary">GARANTIR ACESSO</a>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/message/RS3TG7I5U6FIK1" target="_blank" class="wa-float" title="Tirar dúvidas">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero" id="hero">
+  <div class="grid-floor"><div class="grid-inner"></div></div>
+  <div class="hero-glow"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-eyebrow">Método Fantasma · Renda Oculta · @metodo.fantasma</div>
+
+  <h1 class="hero-title">
+    <span class="solid">BLACK</span><br>
+    <span class="outline">SCRIPT</span><br>
+    <span class="gold-text">+ BIBLIOTECA</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    <strong>270+ scripts prontos, ganchos de impacto e a maior biblioteca de persuasão do Brasil.</strong>
+    Para criadores dark que gravam conteúdo mas não sabem o que escrever — o arsenal que falta estava aqui.
+  </p>
+
+  <div class="hero-badges">
+    <div class="badge"><span>270+</span> Scripts Prontos</div>
+    <div class="badge"><span>4</span> Nichos Cobertos</div>
+    <div class="badge"><span>50+</span> Ebooks de Persuasão</div>
+    <div class="badge"><span>7 dias</span> Garantia Total</div>
+  </div>
+
+  <div class="hero-cta-group">
+    <a href="https://pay.kiwify.com.br/KCtzKtb" target="_blank" class="btn-primary">
+      ▶ ACESSAR O ARSENAL AGORA
+    </a>
+    <a href="https://wa.me/message/RS3TG7I5U6FIK1" target="_blank" class="btn-ghost">
+      Tirar dúvida antes
+    </a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ DOR ═══════════════════ -->
+<section class="pain-section">
+  <div class="container">
+    <div class="section-label reveal">O problema que ninguém fala</div>
+    <h2 class="pain-title reveal">
+      Você sabe que precisa postar.<br>
+      <span style="color:var(--silver)">Mas na hora de gravar,</span><br>
+      a mente apaga.
+    </h2>
+
+    <div class="pain-grid reveal reveal-delay-1">
+      <div class="pain-item">
+        <div class="pain-icon">🎥</div>
+        <h3>Abre o celular para gravar...</h3>
+        <p>E fica 10 minutos na frente do espelho sem saber o que falar no gancho.</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">✍️</div>
+        <h3>Escreve a legenda...</h3>
+        <p>Parece genérica demais. Apaga tudo. Começa de novo. Não posta.</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">📊</div>
+        <h3>Vê os outros crescendo...</h3>
+        <p>Conta dark com 0 seguidores aparentes vendendo todos os dias. Você não entende como.</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">💸</div>
+        <h3>Perde vendas todo dia...</h3>
+        <p>Não por falta de produto bom — mas por falta da copy certa na hora certa.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:48px; font-size:20px; color:var(--light); max-width:600px; margin-left:auto; margin-right:auto; line-height:1.6;" class="reveal reveal-delay-2">
+      O problema não é você. É que ninguém te deu as palavras certas.<br>
+      <strong style="color:var(--pure)">Até agora.</strong>
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ PRODUTOS ═══════════════════ -->
+<section class="products-section">
+  <div class="container">
+    <div class="products-intro reveal">
+      <div class="section-label" style="justify-content:center">O Arsenal Completo</div>
+      <h2 class="section-title">3 PRODUTOS.<br><span class="accent-text">1 DECISÃO.</span></h2>
+      <p style="color:var(--silver); margin-top:16px; font-size:15px;">Tudo que você precisa para criar, converter e vender com conta dark.</p>
+    </div>
+
+    <!-- PRODUTO 1 -->
+    <div class="product-card reveal">
+      <div class="product-visual">
+        <div class="product-visual-bg">01</div>
+        <div class="cube-scene">
+          <div class="cube">
+            <div class="face front" style="color:#aaa">SCRIPT</div>
+            <div class="face back" style="color:#888">110</div>
+            <div class="face left" style="color:#666">DARK</div>
+            <div class="face right" style="color:#888">COPY</div>
+            <div class="face top" style="color:#555">BLACK</div>
+            <div class="face bottom" style="color:#555">SELL</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-content">
+        <div class="product-num">01</div>
+        <div class="product-tag">Conta Dark · Instagram &amp; TikTok</div>
+        <div class="product-name">BLACK SCRIPT<br>110</div>
+        <p class="product-desc">110 scripts, ganchos e frases de alto impacto criados especificamente para contas dark. Inclui scripts de DM para converter lead em venda no direct.</p>
+        <ul class="product-list">
+          <li>10 ganchos de abertura que param o scroll em 3 segundos</li>
+          <li>25 copies de legenda para criar desejo e urgência</li>
+          <li>Scripts completos de vídeo curto (15–30s)</li>
+          <li>Frases para stories, cards e sequência de 7 dias</li>
+          <li>Scripts de DM para fechar vendas no direct</li>
+          <li>Quebra de objeções prontas para copiar</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRODUTO 2 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-visual">
+        <div class="product-visual-bg">02</div>
+        <div class="cube-scene">
+          <div class="cube" style="animation-direction:reverse; animation-duration:10s">
+            <div class="face front" style="color:#c9a84c">MULTI</div>
+            <div class="face back" style="color:#a88030">NICHO</div>
+            <div class="face left" style="color:#c9a84c">RENDA</div>
+            <div class="face right" style="color:#a88030">SAÚDE</div>
+            <div class="face top" style="color:#c9a84c">AMOR</div>
+            <div class="face bottom" style="color:#a88030">MENTE</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-content">
+        <div class="product-num" style="color:var(--gold)">02</div>
+        <div class="product-tag">4 Nichos · Versão 3.0</div>
+        <div class="product-name">BLACK SCRIPT<br><span class="accent-text">MULTI</span></div>
+        <p class="product-desc">160+ scripts cobrindo 4 nichos: Renda Extra, Emagrecimento/Saúde, Relacionamento e Mentalidade. A versão mais completa para quem atua em múltiplos mercados.</p>
+        <ul class="product-list">
+          <li>Ganchos, copies, CTAs e roteiros para cada nicho</li>
+          <li>Scripts de DM universais adaptáveis a qualquer produto</li>
+          <li>Sequência de 7 dias de conteúdo pronto por nicho</li>
+          <li>Dicas de conversão específicas para cada mercado</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRODUTO 3 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-visual">
+        <div class="product-visual-bg">03</div>
+        <div class="cube-scene">
+          <div class="cube" style="animation-duration:12s">
+            <div class="face front" style="color:#fff">BIBLIO</div>
+            <div class="face back" style="color:#ccc">TECA</div>
+            <div class="face left" style="color:#aaa">DARK</div>
+            <div class="face right" style="color:#888">COPY</div>
+            <div class="face top" style="color:#666">FBI</div>
+            <div class="face bottom" style="color:#444">PNL</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-content">
+        <div class="product-num">03</div>
+        <div class="product-tag">50+ Ebooks · Acervo Premium</div>
+        <div class="product-name">BIBLIOTECA<br>DARK</div>
+        <p class="product-desc">O maior acervo de persuasão, copy e mentalidade financeira do mercado dark. Tudo que os grandes players leram para chegar onde estão — agora acessível.</p>
+        <ul class="product-list">
+          <li>Manual de Persuasão do FBI (Jack Shafer)</li>
+          <li>Copywriting Secrets, Expert Secrets, Traffic Secrets</li>
+          <li>100M Offers traduzido + Breakthrough Advertising</li>
+          <li>Técnicas Proibidas de Persuasão e Manipulação</li>
+          <li>Cashvertising, DotCom Secrets, Great Leads</li>
+          <li>Gatilhos mentais, PNL e programação mental</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ STATS ═══════════════════ -->
+<section class="proof-section">
+  <div class="container">
+    <div class="section-label reveal">Números que falam</div>
+    <h2 class="section-title reveal">O que você<br><span class="accent-text">recebe.</span></h2>
+    <div class="proof-grid reveal reveal-delay-1">
+      <div class="stat-box">
+        <span class="stat-number" data-count="270">0</span>
+        <span class="stat-label">Scripts Prontos</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" data-count="50">0</span>
+        <span class="stat-label">Ebooks de Persuasão</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" data-count="4">0</span>
+        <span class="stat-label">Nichos Cobertos</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">7</span>
+        <span class="stat-label">Dias de Garantia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ PARA QUEM É ═══════════════════ -->
+<section class="audience-section">
+  <div class="container">
+    <div class="section-label reveal">Você está no lugar certo se...</div>
+    <h2 class="section-title reveal">ESSE ARSENAL<br><span class="accent-text">É PRA VOCÊ</span></h2>
+    <div class="audience-grid reveal reveal-delay-1">
+      <div class="audience-item">
+        <h3>Você grava conteúdo dark</h3>
+        <p>Mas trava na hora de escrever o gancho. Agora tem 270+ prontos.</p>
+      </div>
+      <div class="audience-item">
+        <h3>Você é afiliado digital</h3>
+        <p>E quer escalar sem aparecer usando o sistema de conta anônima.</p>
+      </div>
+      <div class="audience-item">
+        <h3>Você já comprou cursos</h3>
+        <p>Mas o que faltava eram as palavras certas para converter. Acabou.</p>
+      </div>
+      <div class="audience-item">
+        <h3>Você quer vender no DM</h3>
+        <p>Scripts prontos para fechar no direct sem parecer vendedor chato.</p>
+      </div>
+      <div class="audience-item">
+        <h3>Você está começando</h3>
+        <p>Zero seguidores, zero experiência. Esse material foi feito para você.</p>
+      </div>
+      <div class="audience-item">
+        <h3>Você quer persuasão real</h3>
+        <p>Não teoria. A mesma biblioteca que os grandes players do digital usam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ CONTEÚDO REAL ═══════════════════ -->
+<section style="background:var(--black); padding:80px 20px;">
+  <div class="container">
+    <div class="section-label reveal">Transparência total</div>
+    <h2 class="section-title reveal">VEJA O QUE<br><span class="accent-text">ESTÁ DENTRO.</span></h2>
+    <p style="color:var(--silver); font-size:15px; margin-top:12px; max-width:560px;" class="reveal reveal-delay-1">
+      Sem promessa vaga. Aqui está exatamente o que você recebe assim que o pagamento é confirmado.
+    </p>
+
+    <!-- TABS -->
+    <div style="margin-top:48px;">
+      <div class="content-tabs reveal reveal-delay-1">
+        <button class="tab-btn active" data-tab="script110">Black Script 110</button>
+        <button class="tab-btn" data-tab="multi">Black Script Multi</button>
+        <button class="tab-btn" data-tab="biblioteca">Biblioteca Dark</button>
+      </div>
+
+      <!-- TAB: SCRIPT 110 -->
+      <div class="tab-content active" id="tab-script110">
+        <div class="content-preview-grid">
+          <div class="preview-col">
+            <div class="preview-header">
+              <span class="preview-badge">110 Scripts</span>
+              <span style="font-size:11px;color:var(--silver);">Conta dark · Instagram & TikTok</span>
+            </div>
+            <div class="preview-items">
+              <div class="preview-category">🎯 Ganchos de Abertura (10 scripts)</div>
+              <div class="preview-item">"Você está perdendo dinheiro toda vez que abre o TikTok sem postar isso..."</div>
+              <div class="preview-item">"Ninguém te contou que dá pra ganhar R$X por dia sem aparecer. Aqui está o porquê..."</div>
+              <div class="preview-item">"3 segundos. É o tempo que você tem antes do dedo deslizar. Esse gancho segura."</div>
+              <div class="preview-item preview-locked">🔒 + 7 ganchos exclusivos desbloqueados no acesso</div>
+
+              <div class="preview-category" style="margin-top:16px;">✍️ Legendas de Alta Conversão (25 scripts)</div>
+              <div class="preview-item">"Legenda para produto de renda extra com CTA direto para DM"</div>
+              <div class="preview-item">"Legenda de autoridade para conta sem rosto — modelo copy longa"</div>
+              <div class="preview-item preview-locked">🔒 + 23 legendas desbloqueadas no acesso</div>
+
+              <div class="preview-category" style="margin-top:16px;">💬 Scripts de DM para Fechar no Direct</div>
+              <div class="preview-item">"Abordagem fria → aquecimento → oferta em 3 mensagens"</div>
+              <div class="preview-item">"Script para quebrar objeção 'tá caro' sem parecer desesperado"</div>
+              <div class="preview-item preview-locked">🔒 Scripts completos desbloqueados no acesso</div>
+            </div>
+          </div>
+
+          <div class="preview-col">
+            <div class="preview-mockup">
+              <div class="mockup-phone">
+                <div class="mockup-screen">
+                  <div class="mockup-label">Black Script 110</div>
+                  <div class="mockup-line w80"></div>
+                  <div class="mockup-line w60"></div>
+                  <div class="mockup-divider"></div>
+                  <div class="mockup-section">GANCHO #1</div>
+                  <div class="mockup-line w90"></div>
+                  <div class="mockup-line w70"></div>
+                  <div class="mockup-line w80"></div>
+                  <div class="mockup-divider"></div>
+                  <div class="mockup-section">SCRIPT DM</div>
+                  <div class="mockup-line w85"></div>
+                  <div class="mockup-line w65"></div>
+                  <div class="mockup-line w75"></div>
+                  <div class="mockup-divider"></div>
+                  <div class="mockup-section">LEGENDA</div>
+                  <div class="mockup-line w90"></div>
+                  <div class="mockup-line w50"></div>
+                  <div class="mockup-line w70"></div>
+                  <div class="mockup-cta">COPIAR SCRIPT</div>
+                </div>
+              </div>
+              <div class="mockup-glow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: MULTI -->
+      <div class="tab-content" id="tab-multi">
+        <div class="content-preview-grid">
+          <div class="preview-col">
+            <div class="preview-header">
+              <span class="preview-badge" style="background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.3);color:var(--gold);">160+ Scripts</span>
+              <span style="font-size:11px;color:var(--silver);">4 Nichos · Versão Multi</span>
+            </div>
+            <div class="preview-items">
+              <div class="preview-category">💰 Nicho Renda Extra</div>
+              <div class="preview-item">"Como eu gerei R$X em comissão sem aparecer — sequência de 7 dias pronta"</div>
+              <div class="preview-item preview-locked">🔒 40+ scripts deste nicho no acesso</div>
+
+              <div class="preview-category" style="margin-top:16px;">💪 Nicho Saúde & Emagrecimento</div>
+              <div class="preview-item">"Gancho provado: '7 dias sem academia, resultado que ninguém esperava'"</div>
+              <div class="preview-item preview-locked">🔒 40+ scripts deste nicho no acesso</div>
+
+              <div class="preview-category" style="margin-top:16px;">❤️ Nicho Relacionamento</div>
+              <div class="preview-item">"Copy para produto de reconquista com gatilho de curiosidade + escassez"</div>
+              <div class="preview-item preview-locked">🔒 40+ scripts deste nicho no acesso</div>
+
+              <div class="preview-category" style="margin-top:16px;">🧠 Nicho Mentalidade</div>
+              <div class="preview-item">"Roteiro de vídeo curto: 'A mentalidade que os ricos escondem' — 15 segundos"</div>
+              <div class="preview-item preview-locked">🔒 40+ scripts deste nicho no acesso</div>
+            </div>
+          </div>
+
+          <div class="preview-col">
+            <div class="preview-mockup">
+              <div class="mockup-phone">
+                <div class="mockup-screen">
+                  <div class="mockup-label" style="color:var(--gold)">Script Multi</div>
+                  <div class="mockup-nicho-grid">
+                    <div class="mockup-nicho">💰<br><span>Renda</span></div>
+                    <div class="mockup-nicho">💪<br><span>Saúde</span></div>
+                    <div class="mockup-nicho">❤️<br><span>Amor</span></div>
+                    <div class="mockup-nicho">🧠<br><span>Mente</span></div>
+                  </div>
+                  <div class="mockup-divider"></div>
+                  <div class="mockup-section" style="color:var(--gold)">NICHO SELECIONADO</div>
+                  <div class="mockup-line w90"></div>
+                  <div class="mockup-line w70"></div>
+                  <div class="mockup-line w80"></div>
+                  <div class="mockup-cta" style="background:rgba(201,168,76,0.15);color:var(--gold);border-color:rgba(201,168,76,0.3);">SELECIONAR NICHO</div>
+                </div>
+              </div>
+              <div class="mockup-glow" style="background:radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: BIBLIOTECA -->
+      <div class="tab-content" id="tab-biblioteca">
+        <div class="preview-header" style="margin-bottom:24px;">
+          <span class="preview-badge">50+ Ebooks</span>
+          <span style="font-size:11px;color:var(--silver);">Acervo completo de persuasão</span>
+        </div>
+        <div class="biblioteca-grid">
+          <div class="book-card featured">
+            <div class="book-icon">📕</div>
+            <div class="book-info">
+              <div class="book-title">Manual de Persuasão do FBI</div>
+              <div class="book-author">Jack Shafer</div>
+              <div class="book-desc">Técnicas usadas por agentes do FBI para influenciar e persuadir. Aplicado em copy e DM vira arma de conversão.</div>
+            </div>
+          </div>
+          <div class="book-card featured">
+            <div class="book-icon">📗</div>
+            <div class="book-info">
+              <div class="book-title">100M Offers</div>
+              <div class="book-author">Alex Hormozi — Traduzido</div>
+              <div class="book-desc">Como criar uma oferta tão boa que as pessoas se sentem idiotas em dizer não. O livro mais aplicado do mercado digital.</div>
+            </div>
+          </div>
+          <div class="book-card featured">
+            <div class="book-icon">📘</div>
+            <div class="book-info">
+              <div class="book-title">Cashvertising</div>
+              <div class="book-author">Drew Eric Whitman</div>
+              <div class="book-desc">100 segredos psicológicos de publicidade que fazem as pessoas comprar. Base de todo copywriter profissional.</div>
+            </div>
+          </div>
+          <div class="book-card featured">
+            <div class="book-icon">📙</div>
+            <div class="book-info">
+              <div class="book-title">Breakthrough Advertising</div>
+              <div class="book-author">Eugene Schwartz</div>
+              <div class="book-desc">O livro mais raro e caro do mundo do copy. Vendido a US$125 nos EUA. Você recebe no pacote.</div>
+            </div>
+          </div>
+          <div class="book-card">
+            <div class="book-icon">📚</div>
+            <div class="book-info">
+              <div class="book-title">Copywriting Secrets + Expert Secrets + Traffic Secrets</div>
+              <div class="book-author">Jim Edwards + Russell Brunson</div>
+            </div>
+          </div>
+          <div class="book-card">
+            <div class="book-icon">📚</div>
+            <div class="book-info">
+              <div class="book-title">Técnicas Proibidas de Persuasão e Manipulação</div>
+              <div class="book-author">Steve Allen</div>
+            </div>
+          </div>
+          <div class="book-card">
+            <div class="book-icon">📚</div>
+            <div class="book-info">
+              <div class="book-title">DotCom Secrets + Great Leads</div>
+              <div class="book-author">Russell Brunson + Michael Masterson</div>
+            </div>
+          </div>
+          <div class="book-card">
+            <div class="book-icon">📚</div>
+            <div class="book-info">
+              <div class="book-title">Livro de Ouro dos Gatilhos Mentais</div>
+              <div class="book-author">Gustavo Ferreira</div>
+            </div>
+          </div>
+          <div class="book-card" style="display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:8px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--muted);">+42</div>
+            <div style="font-size:11px;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;">Ebooks desbloqueados<br>no acesso completo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ PRICING ═══════════════════ -->
+<section class="bundle-section" id="oferta">
+  <div class="container">
+    <div class="section-label reveal" style="justify-content:center">Escolha seu acesso</div>
+    <h2 class="section-title reveal" style="text-align:center">QUANTO VALE<br><span class="accent-text">NUNCA TRAVAR.</span></h2>
+    <p style="color:var(--silver);font-size:14px;text-align:center;margin-top:12px;max-width:480px;margin-left:auto;margin-right:auto;" class="reveal reveal-delay-1">
+      Um único script que converte já paga o investimento. O resto é lucro puro.
+    </p>
+
+    <!-- ÂNCORA DE VALOR -->
+    <div class="value-anchor reveal reveal-delay-1">
+      <div class="va-item"><span class="va-label">Script 110</span><span class="va-price strike">R$19,90</span></div>
+      <span class="va-plus">+</span>
+      <div class="va-item"><span class="va-label">Script Multi</span><span class="va-price strike">R$19,90</span></div>
+      <span class="va-plus">+</span>
+      <div class="va-item"><span class="va-label">Biblioteca Dark</span><span class="va-price strike">R$27,00</span></div>
+      <span class="va-equals">=</span>
+      <div class="va-item va-total"><span class="va-label">Pacote Completo</span><span class="va-price gold">R$37,00</span></div>
+    </div>
+
+    <div class="pricing-grid reveal reveal-delay-2">
+
+      <!-- CARD 1 -->
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <div class="pricing-tag">Entrada</div>
+          <div class="pricing-name">Black Script 110</div>
+          <div class="pricing-desc">Scripts, ganchos e DMs para conta dark</div>
+        </div>
+        <div class="pricing-price">
+          <span class="pricing-currency">R$</span>
+          <span class="pricing-amount">19</span>
+          <span class="pricing-cents">,90</span>
+        </div>
+        <div class="pricing-access-note">Pagamento único · Acesso imediato</div>
+        <ul class="pricing-list">
+          <li>✓ 110 scripts prontos</li>
+          <li>✓ Ganchos de abertura</li>
+          <li>✓ Scripts de DM</li>
+          <li>✓ Legendas de conversão</li>
+          <li class="no">— Black Script Multi</li>
+          <li class="no">— Biblioteca Dark</li>
+        </ul>
+        <div class="bump-note">💡 No checkout adicione o Script Multi por apenas R$9,90</div>
+        <a href="https://pay.kiwify.com.br/gbT0a2C" target="_blank" class="btn-ghost" style="clip-path:none;width:100%;justify-content:center;display:flex;">Começar com esse</a>
+        <div class="guarantee-bar" style="font-size:9px;margin-top:10px;">🔒 Garantia 7 dias</div>
+      </div>
+
+      <!-- CARD 2 — DESTAQUE -->
+      <div class="pricing-card featured-card">
+        <div class="featured-ribbon">MELHOR ESCOLHA</div>
+        <div class="pricing-card-header">
+          <div class="pricing-tag" style="color:var(--gold);border-color:rgba(201,168,76,0.4);">Arsenal Completo</div>
+          <div class="pricing-name">Pacote Completo</div>
+          <div class="pricing-desc">Os 3 produtos em um único acesso</div>
+        </div>
+        <div class="pricing-compare">
+          <span>Script 110</span><span class="old-price">R$19,90</span>
+          <span>Script Multi</span><span class="old-price">R$19,90</span>
+          <span>Biblioteca Dark</span><span class="old-price">R$27,00</span>
+          <span class="subtotal-label">Separado custaria</span><span class="subtotal-val">R$66,80</span>
+        </div>
+        <div class="pricing-price" style="margin-top:8px;">
+          <span class="pricing-currency" style="color:var(--gold)">R$</span>
+          <span class="pricing-amount" style="color:var(--gold)">37</span>
+          <span class="pricing-cents" style="color:var(--gold)">,00</span>
+        </div>
+        <div class="economy-badge">✦ VOCÊ ECONOMIZA R$29,80 ✦</div>
+        <div class="pricing-access-note" style="color:var(--gold);border-color:rgba(201,168,76,0.2);">Pagamento único · Acesso vitalício</div>
+        <ul class="pricing-list">
+          <li>✓ 110 scripts prontos</li>
+          <li>✓ 160+ scripts 4 nichos</li>
+          <li>✓ Scripts de DM completos</li>
+          <li>✓ 50+ ebooks de persuasão</li>
+          <li>✓ Manual do FBI incluso</li>
+          <li>✓ 100M Offers traduzido</li>
+        </ul>
+        <a href="https://pay.kiwify.com.br/KCtzKtb" target="_blank" class="btn-primary" style="clip-path:none;width:100%;justify-content:center;display:flex;font-size:14px;padding:18px;">
+          ▶ QUERO O ARSENAL COMPLETO
+        </a>
+        <div class="payment-methods">
+          <span>💳 Cartão</span><span>📱 Pix</span><span>🎫 Boleto</span>
+        </div>
+        <div class="guarantee-bar" style="margin-top:12px;font-size:9px;">🔒 Garantia incondicional 7 dias</div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <div class="pricing-tag">Persuasão</div>
+          <div class="pricing-name">Biblioteca Dark</div>
+          <div class="pricing-desc">50+ ebooks de persuasão e copy</div>
+        </div>
+        <div class="pricing-price">
+          <span class="pricing-currency">R$</span>
+          <span class="pricing-amount">27</span>
+          <span class="pricing-cents">,00</span>
+        </div>
+        <div class="pricing-access-note">Pagamento único · Acesso imediato</div>
+        <ul class="pricing-list">
+          <li>✓ Manual do FBI</li>
+          <li>✓ 100M Offers traduzido</li>
+          <li>✓ Cashvertising</li>
+          <li>✓ Breakthrough Advertising</li>
+          <li>✓ + 46 ebooks</li>
+          <li class="no">— Scripts prontos</li>
+        </ul>
+        <div class="bump-note">💡 No checkout adicione o Script 110 por apenas R$9,90</div>
+        <a href="https://pay.kiwify.com.br/3e70sfT" target="_blank" class="btn-ghost" style="clip-path:none;width:100%;justify-content:center;display:flex;">Só a biblioteca</a>
+        <div class="guarantee-bar" style="font-size:9px;margin-top:10px;">🔒 Garantia 7 dias</div>
+      </div>
+
+    </div>
+
+    <div class="pricing-insight reveal reveal-delay-3">
+      <div class="insight-icon">💡</div>
+      <div>
+        <strong>Por que o pacote completo é a escolha óbvia?</strong>
+        <p>R$37 pelos 3 produtos é menos que uma refeição. Um único script que gera sua primeira comissão já paga o investimento inteiro. O risco real é não comprar e continuar sem as palavras certas.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<section class="faq-section">
+  <div class="container" style="max-width:700px;">
+    <div class="section-label reveal">Dúvidas frequentes</div>
+    <h2 class="section-title reveal">PERGUNTAS<br><span class="accent-text">RESPOSTAS.</span></h2>
+
+    <div class="faq-list reveal reveal-delay-1">
+      <div class="faq-item">
+        <div class="faq-question">Preciso aparecer para usar os scripts?<div class="faq-icon">+</div></div>
+        <div class="faq-answer">Não. Todo o material foi desenvolvido especificamente para contas dark — contas sem rosto, sem nome e sem precisar aparecer. Você usa o script como texto na tela ou legenda.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Funciona para qualquer nicho?<div class="faq-icon">+</div></div>
+        <div class="faq-answer">O Black Script Multi cobre 4 nichos: Renda Extra, Emagrecimento/Saúde, Relacionamento e Mentalidade. O Black Script 110 é focado em renda digital e conta dark. A Biblioteca Dark serve todos os nichos.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Quanto tempo leva para receber o acesso?<div class="faq-icon">+</div></div>
+        <div class="faq-answer">Acesso imediato após o pagamento. Você recebe o link diretamente no email cadastrado em menos de 2 minutos.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">É curso ou material pronto?<div class="faq-icon">+</div></div>
+        <div class="faq-answer">Material pronto. Não é curso com aulas longas. São scripts que você copia, adapta em 5 minutos e publica. A Biblioteca Dark são ebooks para aprofundar o conhecimento em persuasão quando quiser.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">E se eu não gostar?<div class="faq-icon">+</div></div>
+        <div class="faq-answer">Garantia incondicional de 7 dias. Se por qualquer motivo você não ficar satisfeito, basta solicitar o reembolso e devolvemos 100% do valor. Sem perguntas, sem burocracia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Posso tirar dúvidas antes de comprar?<div class="faq-icon">+</div></div>
+        <div class="faq-answer">Sim! Clique no botão do WhatsApp para falar diretamente. Mas lembre: existe garantia de 7 dias, então o risco de testar é zero.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ FINAL CTA ═══════════════════ -->
+<section class="final-cta">
+  <div class="cta-grid-bg"></div>
+  <div class="container">
+    <div class="final-cta-title reveal">
+      PARE DE TRAVAR.<br>
+      <span style="color:var(--gold)">COMECE A VENDER.</span>
+    </div>
+    <p class="final-cta-sub reveal reveal-delay-1">
+      As palavras que faltavam para converter seu conteúdo em comissão estão aqui. Acesso imediato. Sem mensalidade. Garantia total.
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;" class="reveal reveal-delay-2">
+      <a href="https://pay.kiwify.com.br/KCtzKtb" target="_blank" class="btn-primary" style="font-size:15px; padding:20px 56px; clip-path:none;">
+        ▶ GARANTIR MEU ACESSO AGORA
+      </a>
+      <a href="https://wa.me/message/RS3TG7I5U6FIK1" target="_blank" class="btn-ghost" style="clip-path:none;">
+        💬 Ainda tenho dúvida
+      </a>
+    </div>
+    <p style="font-size:11px; color:var(--muted); margin-top:24px; letter-spacing:0.15em;" class="reveal reveal-delay-3">
+      🔒 PACOTE COMPLETO R$37 · ACESSO IMEDIATO · GARANTIA 7 DIAS
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BLACK SCRIPT</div>
+  <p>© 2025 Método Fantasma · Renda Oculta · @metodo.fantasma</p>
+  <p style="margin-top:8px;">Material de uso exclusivo do comprador. Reprodução ou revenda sem autorização é proibida.</p>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.style.transition = 'opacity 0.8s, transform 0.8s';
+    loader.style.opacity = '0';
+    loader.style.transform = 'scale(1.05)';
+    setTimeout(() => loader.style.display = 'none', 800);
+  }, 1600);
+});
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width = '6px'; cursor.style.height = '6px'; cursorRing.style.width = '60px'; cursorRing.style.height = '60px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; cursorRing.style.width = '40px'; cursorRing.style.height = '40px'; });
+});
+
+// PARTICLES
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${4+Math.random()*8}s;animation-delay:${Math.random()*6}s;opacity:${0.1+Math.random()*0.4}`;
+  p.style.animationName = 'float-particle';
+  particlesEl.appendChild(p);
+}
+const styleEl = document.createElement('style');
+styleEl.textContent = `@keyframes float-particle{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-${80+Math.floor(Math.random()*40)}px) translateX(${-20+Math.floor(Math.random()*40)}px);opacity:0}}`;
+document.head.appendChild(styleEl);
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// STICKY BAR
+const stickyBar = document.getElementById('stickyBar');
+window.addEventListener('scroll', () => {
+  stickyBar.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6);
+});
+
+// COUNT UP
+const countEls = document.querySelectorAll('[data-count]');
+const countObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.count);
+      let start = 0;
+      const step = target / 60;
+      const interval = setInterval(() => {
+        start += step;
+        if (start >= target) { e.target.textContent = target + '+'; clearInterval(interval); return; }
+        e.target.textContent = Math.floor(start);
+      }, 16);
+      countObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+countEls.forEach(el => countObserver.observe(el));
+
+// TABS
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
